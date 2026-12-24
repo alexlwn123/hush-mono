@@ -2,7 +2,7 @@ export function Footer() {
   return (
     <footer>
       <p className="maker">
-        Hush Mono by <a href="https://alex.lwn.lol">Alex</a>
+        Hush Mono by <a href="https://x.com/ALewin">Alex</a>
       </p>
       <div className="credits">
         <p>
