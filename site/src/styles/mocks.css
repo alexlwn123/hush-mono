@@ -1,0 +1,173 @@
+/* Changing views only restyles the editor. Keep the surrounding page steady. */
+.surface:not([data-surface="box"]) {
+  --text-pad: 20px;
+  height: 300px;
+}
+.surface[data-surface="env"] {
+  --surface-bg: light-dark(#f2f9f5, #182e26);
+}
+.surface[data-surface="env"] .surface-top,
+.surface[data-surface="call"] .surface-top {
+  padding-inline: var(--text-pad);
+  background: var(--active);
+  color: var(--green);
+}
+
+.surface[data-surface="editor"],
+.surface[data-surface="terminal"] {
+  --surface-bg: #1e2524;
+  --surface-fg: #eff4f1;
+  --caret: #87e1b9;
+  --edge: #374340;
+  --muted: #9baba4;
+}
+.surface[data-surface="editor"] .surface-top {
+  align-items: stretch;
+  background: #161c1b;
+}
+.surface[data-surface="editor"] .tab {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background: var(--surface-bg);
+}
+.surface[data-surface="editor"] .tab-behind {
+  background: transparent;
+  color: var(--muted);
+}
+.files {
+  display: none;
+  grid-area: side;
+  padding: 12px 0;
+  border-right: 1px solid var(--edge);
+  font-size: var(--small);
+  line-height: 34px;
+  list-style: none;
+}
+.files li {
+  padding: 0 24px 0 20px;
+}
+.files [data-open="true"] {
+  background: var(--edge);
+  color: var(--caret);
+}
+@media (min-width: 880px) {
+  .files {
+    display: block;
+  }
+}
+
+.surface[data-surface="terminal"] .surface-top {
+  gap: 0 16px;
+  padding: 12px var(--text-pad) 0;
+  color: var(--muted);
+}
+.surface[data-surface="terminal"] .command {
+  width: 100%;
+  padding-top: 12px;
+  color: var(--caret);
+  font-size: var(--text-size, 20px);
+}
+.lights {
+  display: flex;
+  gap: 6px;
+}
+.lights i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #82938c;
+}
+.surface[data-surface="terminal"] .secret-text {
+  padding-top: 0;
+}
+.surface:is([data-surface="terminal"], [data-surface="call"]) .gutter {
+  display: none;
+}
+
+.surface[data-surface="call"] {
+  grid-template:
+    "top top" auto
+    "text side" minmax(0, 1fr)
+    / minmax(0, 1fr) auto;
+}
+.surface[data-surface="call"] .surface-top {
+  font-family: var(--sans);
+  font-weight: 550;
+}
+.people {
+  display: grid;
+  grid-area: side;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: 160px;
+  padding: 8px;
+  background: var(--shade);
+}
+.face {
+  position: relative;
+  min-height: 0;
+  background: #e7dfcd;
+  border-radius: 6px;
+  color: #243430;
+  font: 500 0.75rem / 1.4 var(--sans);
+}
+.face[data-who="intern"] {
+  background: #d1deea;
+}
+.face[data-who="recorder"] {
+  background: #b0d9c8;
+}
+.face svg {
+  position: absolute;
+  inset: 4px 0 0;
+  width: 100%;
+  height: calc(100% - 4px);
+  fill: currentColor;
+}
+.face span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 2px 6px;
+  border-radius: 0 6px;
+  background: #192521e6;
+  color: white;
+}
+.eye-shut {
+  stroke: white;
+  stroke-width: 5;
+}
+.eye-white {
+  fill: white;
+}
+.eye-white,
+.eye-pupil,
+.face[data-awake="true"] .eye-shut {
+  display: none;
+}
+.face[data-awake="true"] :is(.eye-white, .eye-pupil) {
+  display: inline;
+}
+@media (max-width: 760px) {
+  .surface:not([data-surface="box"]) {
+    --text-pad: 14px;
+    height: 268px;
+  }
+  .surface[data-surface="call"] {
+    height: 350px;
+    grid-template:
+      "top" auto
+      "text" minmax(0, 1fr)
+      "side" 96px
+      / minmax(0, 1fr);
+  }
+  .people {
+    grid-template-rows: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: auto;
+  }
+  .face span {
+    padding: 2px 4px;
+  }
+}

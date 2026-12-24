@@ -1,0 +1,69 @@
+/* Every word on screen is live text in Hush Mono. The dots are the font's, not drawn here. */
+@font-face { font-family: "Hush Mono"; src: url("../dist/HushMono.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Hush Mono"; src: url("../dist/HushMono-Bold.woff2") format("woff2"); font-weight: 700; }
+
+:root { --ink: #17181c; --white: #fff; --green: #007a5a; --butter: #ffd84d; --pink: #ff8fb8; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1920px; height: 1080px; overflow: hidden; background: var(--green); font-family: "Hush Mono"; font-weight: 700; }
+#stage, .scene, #dots { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.scene { overflow: hidden; visibility: hidden; }
+.scene.on { visibility: visible; }
+span, p, pre, li, h1, h2 { white-space: pre; }
+
+/* Big typed lines */
+.big { font-size: 104px; line-height: 1.2; transform-origin: 0 60%; }
+.caret { display: inline-block; width: .56em; height: 1.02em; margin-left: .05em; vertical-align: -.17em; background: currentColor; }
+.tag { position: absolute; left: 112px; top: 92px; padding: 12px 30px 14px; border-radius: 40px; font-size: 40px; line-height: 1.2; background: var(--ink); color: var(--white); }
+.scene > .big { position: absolute; left: 112px; top: 212px; }
+
+/* Hook */
+#hook { background: var(--green); color: var(--white); }
+#hook .big { left: 140px; top: 210px; font-size: 160px; line-height: 1.36; }
+
+/* App windows */
+.window { position: absolute; left: 112px; right: 112px; top: 420px; height: 720px; border-radius: 28px; overflow: hidden; background: var(--ink); color: var(--white); font-size: 38px; line-height: 1.62; font-weight: 400; }
+.bar { display: flex; align-items: center; gap: 14px; height: 76px; padding: 0 32px; font-size: 30px; background: #26282f; color: #b9bdc9; }
+.bar i { width: 20px; height: 20px; border-radius: 50%; background: #565a68; }
+.bar span { margin-left: 14px; }
+.code { padding: 30px 40px; }
+.code p { display: flex; gap: 40px; }
+.code p::before { content: attr(data-n); width: 1.3em; text-align: right; color: #7d8291; }
+.caret.small { height: 1.1em; }
+
+#share { background: var(--butter); color: var(--ink); }
+#share .big { font-size: 100px; }
+#share .call { display: grid; grid-template-columns: 1fr 370px; height: 644px; }
+#share .people { display: grid; grid-template-rows: repeat(3, 170px); gap: 16px; padding: 16px 16px 0 0; }
+.person { position: relative; border-radius: 18px; display: grid; place-items: center; color: var(--ink); font-size: 72px; font-weight: 700; }
+.person small { position: absolute; left: 16px; bottom: 12px; font-size: 26px; font-weight: 400; line-height: 1.2; }
+.toast { position: absolute; left: 40px; padding: 14px 28px; border-radius: 18px; background: var(--white); color: var(--ink); font-size: 36px; }
+.toast b { color: var(--green); }
+.keys { position: absolute; right: 112px; top: 82px; display: flex; gap: 14px; }
+.keys kbd { min-width: 92px; height: 92px; border-radius: 18px; display: grid; place-items: center; font: 700 50px "Hush Mono"; background: var(--white); color: var(--ink); box-shadow: 0 var(--lift, 10px) 0 var(--ink); transform: translateY(calc(10px - var(--lift, 10px))); }
+
+#shell { background: var(--ink); color: var(--white); }
+#shell .tag { background: var(--white); color: var(--ink); }
+#shell .big { font-size: 85px; top: 222px; }
+#shell .window { background: #26282f; }
+#shell .bar { background: #353843; }
+.term { padding: 30px 40px; }
+.term b { font-weight: 400; color: var(--butter); }
+.term .dim { color: #a5aab8; }
+
+#chat { background: var(--pink); color: var(--ink); }
+#chat .window { background: var(--white); color: var(--ink); font-size: 44px; }
+#chat .bar { background: #eceef2; color: #4a4e5a; }
+#chat .bar i { background: #b9bdc9; }
+#chat ul { list-style: none; padding: 34px 40px; }
+#chat li { display: grid; grid-template-columns: 170px 1fr; line-height: 1.9; }
+#chat li b { color: var(--green); }
+#chat li.me b { color: #b3175a; }
+
+#code { background: var(--white); color: var(--ink); }
+#code .big { font-size: 112px; top: 200px; }
+#code .k { color: var(--pink); } #code .s { color: var(--butter); } #code .f { color: #6fd9b8; }
+
+#end { background: var(--green); color: var(--white); text-align: center; }
+#end h1 { margin-top: 210px; font-size: 220px; line-height: 1.1; letter-spacing: -.02em; }
+#end h2 { margin-top: 18px; font-size: 56px; line-height: 1.4; font-weight: 400; }
+#end .link { display: block; width: 1180px; margin: 64px auto 0; padding: 34px 56px 38px; border-radius: 80px; background: var(--white); color: var(--ink); font-size: 88px; line-height: 1.1; text-align: left; }

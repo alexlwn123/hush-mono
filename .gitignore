@@ -1,0 +1,11 @@
+.DS_Store
+.env*
+.vercel/
+*.local
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+.venv/
+private/
+secret-mask/video/out/

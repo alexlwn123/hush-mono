@@ -1,0 +1,106 @@
+/* The text area and the frame around it. mocks.css dresses it up as each kind of app. */
+.surface {
+  --surface-bg: var(--panel);
+  --surface-fg: var(--ink);
+  --caret: var(--green);
+  --text-pad: 28px;
+  display: grid;
+  flex: none;
+  grid-template:
+    "top top top" auto
+    "side gutter text" minmax(0, 1fr)
+    / auto auto minmax(0, 1fr);
+  height: 258px;
+  font-family: var(--mono);
+  letter-spacing: normal;
+  background: var(--surface-bg);
+  color: var(--surface-fg);
+}
+
+.surface:has(.secret-text:focus-visible) {
+  outline: 3px solid var(--green);
+  outline-offset: -2px;
+}
+
+.surface-top {
+  grid-area: top;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 40px;
+  font-size: 14px;
+}
+
+/* A line that wraps is drawn in two parts, and the second part of a secret would show.
+   So lines never wrap here: they scroll. */
+.secret-text {
+  grid-area: text;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: var(--text-pad);
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  caret-color: var(--caret);
+  font-family: "Hush Mono", monospace;
+  font-size: var(--text-size, 20px);
+  line-height: 1.9;
+  white-space: pre;
+  resize: none;
+  scrollbar-color: var(--edge) transparent;
+}
+
+.secret-text[data-weight="bold"] {
+  font-weight: 700;
+}
+
+.secret-text[data-masking="off"] {
+  font-family: "Hush Mono Unmasked", monospace;
+  font-feature-settings: "ccmp" 0;
+}
+
+.secret-text::placeholder {
+  color: inherit;
+}
+
+.surface[data-font="loading"] .secret-text {
+  color: transparent;
+}
+
+.gutter {
+  color: var(--muted);
+  grid-area: gutter;
+  overflow: hidden;
+  padding: var(--text-pad) 0 var(--text-pad) var(--text-pad);
+  font-size: var(--text-size, 20px);
+  line-height: 1.9;
+  text-align: right;
+}
+
+.gutter pre {
+  font: inherit;
+}
+
+@media (max-width: 640px) {
+  .surface {
+    --text-pad: 14px;
+    height: 220px;
+  }
+  .secret-text,
+  .gutter {
+    font-size: var(--text-size, 16px);
+  }
+}
+@media (max-width: 349px) {
+  .surface[data-surface="box"] {
+    --text-pad: 10px;
+  }
+  .surface[data-surface="box"] .gutter {
+    display: none;
+  }
+}

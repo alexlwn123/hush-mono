@@ -1,0 +1,266 @@
+.toolbar,
+.settings,
+.options,
+.option,
+.switch,
+.type,
+.weights,
+.size {
+  display: flex;
+  align-items: center;
+}
+.toolbar,
+.settings {
+  padding-inline: 24px;
+  justify-content: space-between;
+  font-size: var(--small);
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--bar);
+}
+.toolbar {
+  border-bottom: 1px solid var(--edge);
+  border-radius: 16px 16px 0 0;
+}
+.settings {
+  border-top: 1px solid var(--edge);
+  border-radius: 0 0 16px 16px;
+  min-height: 64px;
+}
+.picker-surface .options {
+  gap: clamp(20px, 2.6vw, 36px);
+}
+.option,
+.weights label {
+  position: relative;
+  cursor: pointer;
+}
+.option {
+  height: 60px;
+  gap: 8px;
+  white-space: nowrap;
+}
+.option:has(:checked) {
+  color: var(--green);
+}
+.option:has(:checked)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: currentColor;
+}
+.option input,
+.weights input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  appearance: none;
+}
+.option:not(:has(:checked)):hover,
+.example:hover,
+.weights label:hover {
+  color: var(--ink);
+}
+.switch {
+  min-height: 44px;
+  gap: 10px;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.switch input {
+  display: flex;
+  align-items: center;
+  width: 38px;
+  height: 22px;
+  padding: 3px;
+  background: var(--muted);
+  border-radius: 20px;
+  appearance: none;
+}
+.switch input::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--panel);
+}
+.switch input:checked {
+  background: var(--green);
+}
+.switch input:checked::before {
+  transform: translateX(16px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .switch input::before {
+    transition: transform 140ms ease-out;
+  }
+}
+.picker-example .options {
+  gap: 4px;
+}
+.example,
+.weights label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding-inline: 12px;
+  border-radius: 6px;
+}
+.example[aria-pressed="true"] {
+  background: var(--active);
+  color: var(--green);
+}
+.type {
+  gap: 24px;
+}
+.weights {
+  gap: 2px;
+}
+.weights label:has(:checked) {
+  background: var(--shade);
+  color: var(--ink);
+}
+.weights [data-weight="bold"] {
+  font-weight: 700;
+}
+.size {
+  gap: 12px;
+  font: 400 var(--caption) / 1 var(--mono);
+  letter-spacing: normal;
+}
+.size input {
+  appearance: none;
+  background: transparent;
+  color: var(--green);
+  width: 100px;
+  min-width: 0;
+  height: 36px;
+}
+.size input::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--edge);
+  border-radius: 4px;
+}
+.size input::-moz-range-track {
+  height: 4px;
+  background: var(--edge);
+  border-radius: 4px;
+}
+.size input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.size input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  background: currentColor;
+  border-radius: 50%;
+}
+@media (max-width: 890px) {
+  .toolbar,
+  .settings {
+    padding-inline: 16px;
+  }
+  .picker-surface .options {
+    gap: 16px;
+  }
+  .type {
+    gap: 12px;
+  }
+  .example,
+  .weights label {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 800px) {
+  .option {
+    justify-content: center;
+    width: 42px;
+    height: 52px;
+  }
+  .picker-surface .options {
+    gap: 4px;
+  }
+  .option span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .option svg {
+    width: 19px;
+    height: 19px;
+  }
+}
+@media (max-width: 680px) {
+  .toolbar {
+    padding-inline: 8px 12px;
+  }
+  .option {
+    width: clamp(32px, 10vw, 42px);
+  }
+  .picker-surface .options {
+    gap: 0;
+  }
+  .settings {
+    display: grid;
+    padding: 8px 12px;
+    gap: 4px;
+    justify-content: stretch;
+  }
+  .picker-example .options {
+    justify-content: space-between;
+  }
+  .example,
+  .weights label {
+    min-height: 38px;
+  }
+  .type {
+    justify-content: space-between;
+  }
+  .size {
+    flex: 1;
+    max-width: 50%;
+  }
+  .size input {
+    flex: 1;
+    width: 0;
+  }
+  .switch {
+    font-size: var(--caption);
+    gap: 6px;
+  }
+}
+@media (max-width: 370px) {
+  .switch {
+    font-size: 0.75rem;
+  }
+  .option {
+    width: 34px;
+  }
+  .settings {
+    font-size: var(--caption);
+  }
+}
+@media (max-width: 339px) {
+  .option {
+    width: 32px;
+  }
+  .switch span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}

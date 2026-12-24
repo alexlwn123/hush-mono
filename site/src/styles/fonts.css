@@ -1,0 +1,56 @@
+/* "block" keeps text invisible until the font is here, so no secret shows in another font. */
+@font-face {
+  font-family: "Hush Mono";
+  src: url("../fonts/HushMono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Hush Mono";
+  src: url("../fonts/HushMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: block;
+}
+
+/* The same files, for when masking is off. Safari always applies the "ccmp" feature, so
+   switching that off is not enough there. Instead, consonants and digits come from one face
+   and everything else from another. Browsers draw each face's characters on their own, so the
+   masking rules never see a whole name like "token" or a prefix like "sk-". */
+@font-face {
+  font-family: "Hush Mono Unmasked";
+  src: url("../fonts/HushMono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+  unicode-range:
+    U+30-39, U+42-44, U+46-48, U+4A-4E, U+50-54, U+56-5A, U+62-64, U+66-68, U+6A-6E, U+70-74,
+    U+76-7A;
+}
+
+@font-face {
+  font-family: "Hush Mono Unmasked";
+  src: url("../fonts/HushMono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+  unicode-range:
+    U+0-2F, U+3A-41, U+45, U+49, U+4F, U+55, U+5B-61, U+65, U+69, U+6F, U+75, U+7B-10FFFF;
+}
+
+@font-face {
+  font-family: "Hush Mono Unmasked";
+  src: url("../fonts/HushMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: block;
+  unicode-range:
+    U+30-39, U+42-44, U+46-48, U+4A-4E, U+50-54, U+56-5A, U+62-64, U+66-68, U+6A-6E, U+70-74,
+    U+76-7A;
+}
+
+@font-face {
+  font-family: "Hush Mono Unmasked";
+  src: url("../fonts/HushMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: block;
+  unicode-range:
+    U+0-2F, U+3A-41, U+45, U+49, U+4F, U+55, U+5B-61, U+65, U+69, U+6F, U+75, U+7B-10FFFF;
+}
