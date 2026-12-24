@@ -1,13 +1,15 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { type Page, test } from "@playwright/test";
+import pngToIco from "png-to-ico";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const read = (path: string) => readFileSync(`${ROOT}/${path}`);
 
-const ICONS = [
-  { path: "favicon.png", size: 48 },
+const HOME_SCREEN_ICONS = [
   { path: "apple-touch-icon.png", size: 180 },
+  { path: "icon-192.png", size: 192 },
+  { path: "icon-512.png", size: 512 },
 ];
 
 async function loadFonts(page: Page) {
@@ -33,13 +35,26 @@ test("social image", async ({ page }) => {
   await page.screenshot({ path: `${ROOT}/public/social.png` });
 });
 
-for (const { path, size } of ICONS) {
+test("favicons", async ({ page }) => {
+  await page.setContent(
+    `<style>body { margin: 0 } svg { display: block }</style>${read("public/favicon.svg")}`,
+  );
+  const icons = [];
+  for (const size of [16, 32, 48]) {
+    await page.setViewportSize({ width: size, height: size });
+    const png = await page.screenshot({ omitBackground: true });
+    if (size === 48) writeFileSync(`${ROOT}/public/favicon.png`, png);
+    icons.push(png);
+  }
+  writeFileSync(`${ROOT}/public/favicon.ico`, await pngToIco(icons));
+});
+
+for (const { path, size } of HOME_SCREEN_ICONS) {
   test(path, async ({ page }) => {
     await page.setViewportSize({ width: size, height: size });
-    const padding = size === 180 ? "18%" : "0";
     await page.setContent(
-      `<style>body { margin: 0; padding: ${padding}; background:${size === 180 ? "#f8faf8" : "transparent"} } svg { display: block }</style>${read("public/favicon.svg")}`,
+      `<style>body { margin: 0; padding: 18%; background: #f8faf8 } svg { display: block }</style>${read("public/favicon.svg")}`,
     );
-    await page.screenshot({ path: `${ROOT}/public/${path}`, omitBackground: size === 48 });
+    await page.screenshot({ path: `${ROOT}/public/${path}` });
   });
 }

@@ -117,6 +117,26 @@ test("says so when the font does not load", async ({ page }) => {
   await expect(page.getByRole("alert")).toContainText("did not load");
 });
 
+test("publishes the site icons and a shared social preview", async ({ page, request }) => {
+  await page.goto("/");
+  const icons = await page
+    .locator('link[rel="icon"], link[rel="apple-touch-icon"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
+  expect(icons).toContain("/favicon.ico");
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", "/site.webmanifest");
+  const manifest = await (await request.get("/site.webmanifest")).json();
+  for (const icon of manifest.icons) icons.push(icon.src);
+
+  const preview = "https://hushmono.lwn.lol/social.png";
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", preview);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", preview);
+  for (const path of [...icons, new URL(preview).pathname]) {
+    const response = await request.get(path);
+    expect(response.status(), path).toBe(200);
+    expect(response.headers()["content-type"], path).toMatch(/^image\//);
+  }
+});
+
 test("every download is there", async ({ page, request }) => {
   await page.goto("/");
   const links = await page
