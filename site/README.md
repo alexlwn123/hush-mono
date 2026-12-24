@@ -19,7 +19,8 @@ commands from this directory with the Python environment active.
 
 Vercel builds each branch from GitHub. A pull request gets a preview link,
 and merging into `main` updates the production site after a successful build.
-Fork previews can require approval from a team member.
+Preview links require Vercel access. Fork previews can also require approval
+from a team member.
 
 The Vercel project uses `site/` as its root directory with access to files
 outside it. Its [build script](scripts/vercel-build.sh) builds both weights

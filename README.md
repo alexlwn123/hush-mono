@@ -57,7 +57,9 @@ pnpm test:e2e
 ```
 
 The browser tests check the rendered pixels, including the difference between
-typing a key and pasting it. See the [site guide](site/README.md) for deployment details.
+typing a key and pasting it. [GitHub Actions](.github/workflows/check.yml) checks
+both font weights, the download, and the playground in Chromium on pushes and
+pull requests. See the [site guide](site/README.md) for deployment details.
 
 ## Credits and license
 
