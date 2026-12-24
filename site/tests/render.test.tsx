@@ -17,8 +17,14 @@ describe("the page as HTML", () => {
     expect(html.includes("<video")).toBe(DEMO_VIDEO !== null);
   });
 
-  it("links to nothing private", () => {
-    expect(html).not.toMatch(/mailto:|github\.com/);
+  it("links only to the public Hush Mono repo on GitHub", () => {
+    expect(html.match(/https:\/\/github\.com\/[^"]+/g)).toEqual([
+      "https://github.com/alexlwn123/hush-mono",
+    ]);
+  });
+
+  it("keeps email addresses out of links", () => {
+    expect(html).not.toContain("mailto:");
   });
 });
 
