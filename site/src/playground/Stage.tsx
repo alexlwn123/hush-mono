@@ -70,7 +70,7 @@ export function Stage({ look, onChange }: Props) {
       <div className="notes">
         <p>{findExample(look.text)?.note ?? OWN_TEXT_NOTE}</p>
         <p id="privacy">
-          <LockKeyhole size={14} aria-hidden="true" /> Nothing is sent or saved.
+          <LockKeyhole size={14} aria-hidden="true" /> Your text stays in this tab.
         </p>
       </div>
     </>

@@ -3,6 +3,10 @@
 [The live site](https://hushmono.lwn.lol) uses React, TypeScript, Vite, and the
 same font files as the download. Text entered in the playground stays in the browser.
 
+Vercel Web Analytics counts page views on production deployments only. The site
+reports the root URL without query parameters or fragments and sends no custom
+events. Local builds and deploy previews skip analytics.
+
 Follow the [repository setup](../README.md#build-from-source) first. Run the following
 commands from this directory with the Python environment active.
 

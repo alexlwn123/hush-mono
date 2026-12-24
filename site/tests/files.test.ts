@@ -33,10 +33,12 @@ describe("vercel.json", () => {
   const headers = vercel.headers.flatMap((rule) => rule.headers);
   const policy = headers.find(({ key }) => key === "Content-Security-Policy")?.value ?? "";
 
-  it("keeps the page from sending anything anywhere", () => {
+  it("limits analytics scripts and requests to the site's origin", () => {
     expect(policy).toContain("default-src 'none'");
-    expect(policy).toContain("connect-src 'none'");
+    expect(policy).toContain("script-src 'self';");
+    expect(policy).toContain("connect-src 'self';");
     expect(policy).toContain("form-action 'none'");
     expect(policy).not.toMatch(/unsafe|https?:|\*/);
+    expect(headers).toContainEqual({ key: "Referrer-Policy", value: "strict-origin" });
   });
 });
